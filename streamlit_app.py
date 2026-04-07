@@ -13,11 +13,11 @@ scenario = st.sidebar.radio("Choose a scenario", ["Admission Assessment", "Code 
 
 st.sidebar.markdown("---")
 st.sidebar.subheader("How it works")
-st.sidebar.image(ASSET_DIR / "core_flow.png", caption="Nurse → AI → Digital Twin → EHR")
+
 
 # Dashboard preview at top
 st.subheader("Digital Twin Dashboard (preview)")
-st.image(ASSET_DIR / "dashboard_mock.png", use_column_width=True)
+
 
 if scenario == "Admission Assessment":
     st.markdown("### Admission Assessment Demo")
@@ -42,7 +42,7 @@ if scenario == "Admission Assessment":
 else:
     st.markdown("### Code Blue Demo")
     st.warning("CareMesh switches to Code Mode: prioritizing rapid interventions + timestamps.")
-    st.image(ASSET_DIR / "code_blue_timeline.png", caption="Real-time auto-logging of events")
+    
     st.success("Post-event: Recorder taps Review & Attest. Structured code report is filed to EHR.")
 
 st.markdown("---")
