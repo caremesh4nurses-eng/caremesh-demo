@@ -6,10 +6,12 @@ import time
 ASSET_DIR = Path("/mnt/data/caremesh_demo")
 
 st.set_page_config(page_title="CareMesh Prototype", layout="wide")
-st.title("CareMesh Prototype – Ambient Nursing Documentation")
-
+st.title("CareMesh Prototype – Voice-Driven Nursing Documentation")
 st.sidebar.header("Scenarios")
-scenario = st.sidebar.radio("Choose a scenario", ["Admission Assessment", "Code Blue"], index=0)
+scenario = st.sidebar.radio(
+    "Choose a scenario",
+    ["Vitals + Context", "Nursing Assessment", "Intake & Output"]
+)
 
 st.sidebar.markdown("---")
 st.sidebar.subheader("How it works")
@@ -19,31 +21,62 @@ st.sidebar.subheader("How it works")
 st.subheader("Digital Twin Dashboard (preview)")
 
 
-if scenario == "Admission Assessment":
-    st.markdown("### Admission Assessment Demo")
-    st.info("Nurse says: *'I'm starting admission assessment. Lungs clear, no edema.'*")
-    with st.spinner("Transcribing nurse speech with ASR..."):
-        time.sleep(1.5)
-    st.success("Transcript: 'lungs clear, no edema'")
+if scenario == "Vitals + Context":
 
-    st.markdown("**Clinical NLP Mapping → Structured Data**")
+    st.markdown("### Vitals + Context Demo")
+
+    st.info("Nurse says: 'Blood pressure 120 over 80. Pulse 78. Respirations 16. Oxygen saturation 98 percent. Temperature 98.6. Patient denies pain.'")
+
+    with st.spinner("Transcribing nurse speech..."):
+        time.sleep(1.5)
+
+    st.success("Transcript: 'blood pressure 120 over 80, pulse 78, respirations 16, oxygen saturation 98 percent, temperature 98.6, patient denies pain'")
+
+    st.markdown("**Structured Output**")
+
     st.json({
-        "Respiratory": "Clear",
-        "Cardiovascular": "No edema"
+        "Blood Pressure": "120/80",
+        "Heart Rate": "78",
+        "Respirations": "16",
+        "SpO2": "98%",
+        "Temperature": "98.6°F",
+        "Pain": "Denies pain"
     })
 
-    st.markdown("**Flowsheet / Note Draft**")
-    st.code("""Assessment:\n- Respiratory: Clear\n- Cardiovascular: No peripheral edema\nNarrative: Admission assessment performed. Patient denies SOB or chest pain.""", language="markdown")
-
-    st.success("Nurse taps ✔ Accept. Entries sent to EHR via FHIR/HL7.")
-
-    st.caption("Mock EHR flowsheet is simulated for demo purposes.")
-
 else:
-    st.markdown("### Code Blue Demo")
-    st.warning("CareMesh switches to Code Mode: prioritizing rapid interventions + timestamps.")
-    
-    st.success("Post-event: Recorder taps Review & Attest. Structured code report is filed to EHR.")
+    elif scenario == "Nursing Assessment":
+
+    st.subheader("Nursing Assessment Demo")
+
+    st.write("Nurse says:")
+    st.write("Patient alert and oriented times four. Lungs clear bilaterally. No edema in lower extremities. Pain two out of ten.")
+
+    st.write("Structured Output")
+
+    st.write("""
+    Neuro: Alert and oriented x4  
+    Respiratory: Lungs clear bilaterally  
+    Cardiovascular: No lower extremity edema  
+    Pain: 2/10
+    """)
+
+elif scenario == "Nursing Assessment":
+
+    st.subheader("Nursing Assessment Demo")
+
+    st.write("Nurse says:")
+    st.write("Patient alert and oriented times four. Lungs clear bilaterally. No edema in lower extremities. Pain two out of ten.")
+
+    st.write("Structured Output")
+
+    st.write("""
+    Neuro: Alert and oriented x4  
+    Respiratory: Lungs clear bilaterally  
+    Cardiovascular: No lower extremity edema  
+    Pain: 2/10
+    """)
+
+
 
 st.markdown("---")
 st.caption("This prototype is a **demo simulation**. No PHI. No real EHR connection.")
